@@ -41,3 +41,6 @@ class Revision(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(
             fields=["user", "problem"], name="one_revision_per_user_problem")]
+    
+    def __str__(self):
+        return f"{self.problem} - revise on {self.next_due}"

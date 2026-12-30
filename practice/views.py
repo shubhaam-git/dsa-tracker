@@ -1,8 +1,29 @@
-from django.shortcuts import render
+from datetime import timedelta
 
-from .models import Problem
+from django.contrib.admin.views.decorators import staff_member_required
+from django.shortcuts import redirect, render
+
+from .forms import AttemptForm
+from .models import Problem, Revision
 
 
 def home(request):
     problems = Problem.objects.order_by("name")
     return render(request, "practice/home.html", {"problems": problems})
+
+
+@staff_member_required
+def add_attempt(request):
+    form = AttemptForm(request.POST or None)
+    if form.is_valid():
+        attempt = form.save(commit=False)
+        attempt.user = request.user
+        attempt.save()
+        gaps = {1: 1, 2: 2, 3: 4, 4: 7, 5: 14}
+        Revision.objects.update_or_create(
+            user=request.user,
+            problem=attempt.problem,
+            defaults={"next_due": attempt.day + timedelta(days=gaps[attempt.confidence])},
+        )
+        return redirect("/")
+    return render(request, "practice/add.html", {"form": form})
