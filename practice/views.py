@@ -2,14 +2,19 @@ from datetime import timedelta
 
 from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import redirect, render
+from django.utils import timezone
 
 from .forms import AttemptForm
 from .models import Problem, Revision
 
 
+@staff_member_required
 def home(request):
     problems = Problem.objects.order_by("name")
-    return render(request, "practice/home.html", {"problems": problems})
+    due = Revision.objects.filter(
+        user=request.user, next_due__lte=timezone.localdate()
+    ).order_by("next_due")
+    return render(request, "practice/home.html", {"problems": problems, "due": due})
 
 
 @staff_member_required

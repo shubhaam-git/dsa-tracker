@@ -1,4 +1,14 @@
 <h1>My DSA Practice Tracker</h1>
+<h2>Revise today</h2>
+<ul>
+  {% for item in due %}
+    <li>{{ item.problem.name }} (due {{ item.next_due }})</li>
+  {% empty %}
+    <li>Nothing to revise today.</li>
+  {% endfor %}
+</ul>
+
+<h2>All problems</h2>
 
 <ul>
   {% for problem in problems %}
