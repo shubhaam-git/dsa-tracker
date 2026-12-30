@@ -1,2 +1,9 @@
 *.db
 cleanup.py
+venv/
+*.sqlite3
+congig/secret.py
+config/secret.py
+
+config/secret.py
+__pycache__/
