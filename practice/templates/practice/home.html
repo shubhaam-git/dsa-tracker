@@ -1,0 +1,11 @@
+<h1>My DSA Practice Tracker</h1>
+
+<ul>
+  {% for problem in problems %}
+    <li>{{ problem.name }} ({{ problem.difficulty }})</li>
+  {% empty %}
+    <li>No problems yet.</li>
+  {% endfor %}
+</ul>
+
+<a href="/admin/">Add or edit problems</a>
