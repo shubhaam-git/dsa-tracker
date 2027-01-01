@@ -28,7 +28,8 @@ class Attempt(models.Model):
     day = models.DateField(default=date.today)
     result = models.CharField(max_length=20, choices=[
         ("solved", "Solved"), ("hint", "Hint"), ("not solved", "Not solved")])
-    minutes = models.PositiveIntegerField()
+    minutes = models.PositiveIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(60)])
     confidence = models.PositiveSmallIntegerField(
         validators=[MinValueValidator(1), MaxValueValidator(5)])
 
